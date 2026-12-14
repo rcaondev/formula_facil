@@ -385,4 +385,31 @@ export const concepts: Record<string, Concept> = {
     quandoUsar: 'Comparar com o custo de oportunidade dos sócios (por exemplo, uma aplicação financeira) e com outras empresas.',
     exemplo: 'Lucro líquido de R$ 46.200 e patrimônio líquido de R$ 400.000: ROE de 11,55%.',
   },
+
+  // ---------------- Reforma Tributária ----------------
+  'rt-base': {
+    ideia: 'A Reforma Tributária troca PIS, Cofins, ICMS e ISS pela CBS (federal) e pelo IBS (estadual e municipal). A base de cálculo é, em geral, o valor total cobrado na operação, sem descontos e sem os tributos antigos durante a transição.',
+    quandoUsar: 'Antes de calcular a CBS e o IBS de uma venda: o primeiro passo é saber sobre qual valor eles incidem.',
+    exemplo: 'Produto de R$ 1.000, frete de R$ 30, desconto de R$ 10 e R$ 180 de tributos antigos: base de R$ 840.',
+  },
+  'rt-aliq-efetiva': {
+    ideia: 'Alguns setores têm tratamento favorecido: a lei reduz a alíquota em um percentual. Com redução de 60%, paga-se só 40% da alíquota cheia; com 100%, a alíquota é zero.',
+    quandoUsar: 'Para saber a alíquota real de bens e serviços com redução: 30% (profissões regulamentadas), 60% (saúde, educação, medicamentos e outros) e 100% (cesta básica nacional).',
+    exemplo: 'Alíquota de CBS de 0,9% com redução de 60%: alíquota efetiva de 0,36%.',
+  },
+  'rt-item': {
+    ideia: 'O imposto da operação é a base de cálculo vezes a alíquota efetiva, calculado em separado para a CBS e para as duas partes do IBS. Os novos tributos são cobrados "por fora", destacados do preço.',
+    quandoUsar: 'Para estimar quanto de CBS e de IBS incide numa venda ou prestação de serviço.',
+    exemplo: 'Base de R$ 840 com as alíquotas de teste de 2026 (0,9% de CBS e 0,1% de IBS): R$ 7,56 de CBS e R$ 0,84 de IBS.',
+  },
+  'rt-nao-cumulatividade': {
+    ideia: 'É o coração da reforma: cada empresa desconta do imposto das suas vendas o imposto já pago nas compras. O tributo deixa de se acumular na cadeia ("efeito cascata") e cada etapa paga só sobre o que agregou.',
+    quandoUsar: 'Para entender quanto a empresa vai de fato recolher no período e por que o crédito das compras importa tanto.',
+    exemplo: 'Vendas de R$ 100.000 e compras de R$ 60.000, com alíquota de 1%: débito de R$ 1.000, crédito de R$ 600 e R$ 400 a pagar.',
+  },
+  'rt-por-dentro': {
+    ideia: 'Um tributo "por fora" é calculado sobre o preço sem ele; "por dentro" (como o ICMS hoje), ele faz parte da própria base. A mesma porcentagem pesa diferente em cada forma.',
+    quandoUsar: 'Para comparar a alíquota dos novos tributos, cobrados por fora, com as cargas atuais, que costumam ser apresentadas por dentro.',
+    exemplo: '25% cobrados por fora sobre R$ 100 dão preço de R$ 125, e o tributo representa 20% desse preço.',
+  },
 }

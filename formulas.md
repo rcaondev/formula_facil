@@ -109,3 +109,12 @@
 * **Margem Líquida (ML):** $ML = \frac{\text{Lucro líquido}}{\text{Receita líquida}}$
 * **Retorno sobre o Ativo (ROA):** $ROA = \frac{\text{Lucro líquido}}{\text{Ativo total}}$
 * **Retorno sobre o Patrimônio Líquido (ROE):** $ROE = \frac{\text{Lucro líquido}}{PL}$
+
+---
+
+## 11. Reforma Tributária (CBS e IBS — simulação educativa)
+* **Base de Cálculo:** $BC = V_{prod} + \text{Frete} + \text{Seguro} + \text{Outras} - \text{Descontos} - \text{Tributos excluídos} + IS$
+* **Alíquota Efetiva com Redução:** $a_{efet} = a \times (1 - p_{red})$
+* **CBS e IBS de uma Operação:** $\text{Tributo} = BC \times a \times (1 - p_{red})$, para CBS, IBS estadual e IBS municipal
+* **Não Cumulatividade:** $\text{A pagar} = V_{vendas} \times a - V_{compras} \times a$
+* **Alíquota por Fora × por Dentro:** $a_{dentro} = \frac{a_{fora}}{1 + a_{fora}}$

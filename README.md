@@ -1,6 +1,6 @@
 # formulafácil
 
-Calculadoras de **Matemática Financeira** e **Análise de Balanços** com passo a passo. Você escolhe a fórmula na barra lateral, informa os parâmetros e vê o resultado, o desenvolvimento da conta passo a passo e, quando faz sentido, uma tabela e um gráfico.
+Calculadoras de **Matemática Financeira**, **Análise de Balanços** e **Reforma Tributária** com passo a passo. Você escolhe a fórmula na barra lateral, informa os parâmetros e vê o resultado, o desenvolvimento da conta passo a passo e, quando faz sentido, uma tabela e um gráfico.
 
 🔗 **No ar:** https://formula-facil-wine.vercel.app
 
@@ -12,7 +12,7 @@ Calculadoras de **Matemática Financeira** e **Análise de Balanços** com passo
 
 ---
 
-## 📚 Conteúdo (72 fórmulas)
+## 📚 Conteúdo (77 fórmulas)
 
 | Categoria | Fórmulas |
 |---|---|
@@ -26,6 +26,7 @@ Calculadoras de **Matemática Financeira** e **Análise de Balanços** com passo
 | Análise de Investimentos | 6 |
 | Inflação e Depreciação | 5 |
 | Análise de Balanços | 19 |
+| Reforma Tributária (CBS e IBS, simulação educativa) | 5 |
 
 A lista completa, com as expressões, está em [`formulas.md`](formulas.md).
 
@@ -74,6 +75,7 @@ src/
 │   ├── investments.ts           # VPL, TIR, payback, IL, ROI
 │   ├── inflation.ts             # inflação e depreciação
 │   ├── balanceSheet.ts          # análise de balanços (AV/AH, prazos, ciclos, DRE, liquidez, margens, ROA/ROE)
+│   ├── taxReform.ts             # reforma tributária (CBS/IBS: base, alíquota efetiva, débito × crédito)
 │   ├── concepts.ts              # conceito de cada fórmula
 │   ├── narrative.ts             # explicação didática de cada passo
 │   └── index.ts                 # registro de categorias e fórmulas

@@ -6,6 +6,7 @@ import { amortizationFormulas } from './amortization'
 import { investmentFormulas } from './investments'
 import { inflationFormulas } from './inflation'
 import { balanceSheetFormulas } from './balanceSheet'
+import { taxReformFormulas } from './taxReform'
 
 export const categories: Category[] = [
   { id: 'juros-simples', name: 'Juros Simples' },
@@ -18,6 +19,7 @@ export const categories: Category[] = [
   { id: 'investimentos', name: 'Análise de Investimentos' },
   { id: 'inflacao', name: 'Inflação e Depreciação' },
   { id: 'analise-balancos', name: 'Análise de Balanços' },
+  { id: 'reforma-tributaria', name: 'Reforma Tributária' },
 ]
 
 export const formulas: Formula[] = [
@@ -28,6 +30,7 @@ export const formulas: Formula[] = [
   ...investmentFormulas,
   ...inflationFormulas,
   ...balanceSheetFormulas,
+  ...taxReformFormulas,
 ]
 
 export const formulaById = new Map(formulas.map((f) => [f.id, f]))

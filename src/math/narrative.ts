@@ -112,6 +112,27 @@ const fixed: Record<string, string> = {
     'Tiramos os estoques do ativo circulante, porque eles ainda precisam ser vendidos (e recebidos) para virar dinheiro.',
   'Ativos realizáveis':
     'Somamos tudo o que deve virar dinheiro, no curto prazo (circulante) e no longo prazo (realizável a longo prazo).',
+  // ---------- Reforma Tributária ----------
+  'Valor da operação':
+    'Somamos tudo o que o comprador paga pela operação: o preço e os acréscimos, como frete, seguro e outras despesas cobradas junto.',
+  'Exclusões da base':
+    'Juntamos o que sai da base: os descontos dados ao comprador e, na transição, os tributos antigos (ICMS, ISS, PIS/Cofins), que não podem entrar na base dos novos.',
+  'Fator de redução':
+    'A redução diminui a alíquota, não o preço. Com 60% de redução, sobra 40% da alíquota: multiplicamos por 0,4.',
+  'CBS':
+    'A CBS é a contribuição federal que substitui PIS e Cofins. Aplicamos a alíquota, já com a redução, sobre a base de cálculo.',
+  'IBS estadual':
+    'O IBS é dividido entre estado e município. Esta é a parte do estado, que substitui o ICMS.',
+  'IBS municipal':
+    'Esta é a parte do município, que substitui o ISS. Somada à estadual, forma o IBS da operação.',
+  'Débito nas vendas':
+    'Calculamos o imposto que incide sobre tudo o que a empresa vendeu no período. É o que ela deveria recolher se não houvesse créditos.',
+  'Crédito nas compras':
+    'O imposto que já foi pago nas compras usadas na atividade vira crédito. Assim, o mesmo valor não é tributado duas vezes na cadeia.',
+  'Imposto na operação':
+    'Por fora, a alíquota incide sobre o valor sem o tributo. Este é o imposto que será somado ao preço.',
+  'Preço com tributo':
+    'Somando o imposto ao valor, chegamos ao preço final pago pelo comprador.',
   'Provisão de IR e CSLL':
     'Os tributos sobre o lucro incidem sobre o LAIR. Se houver prejuízo, não há imposto a provisionar.',
 }

@@ -12,6 +12,7 @@ export type CategoryId =
   | 'investimentos'
   | 'inflacao'
   | 'analise-balancos'
+  | 'reforma-tributaria'
 
 export interface Category {
   id: CategoryId
