@@ -13,6 +13,14 @@ const prazo = (key: string, symbol: string, label: string, def: number) =>
   inp(key, symbol, label, 'number', def, { min: 0, hint: 'Em dias.' })
 
 const PC = money('PC', 'PC', 'Passivo circulante', 150000, positive)
+const AC = money('AC', 'AC', 'Ativo circulante', 300000)
+const RL = money('RL', 'RL', 'Receita líquida', 425000, positive)
+const LL = inp('LL', 'LL', 'Lucro líquido', 'currency', 46200, { hint: 'Use valor negativo em caso de prejuízo.' })
+
+/** Índice de liquidez: quantos reais de ativo para cada R$ 1 de dívida. */
+const liquidezNota = (x: number) =>
+  `Para cada R$ 1,00 de dívida, a empresa tem R$ ${fmtNumber(x, 2)} em ativos. ` +
+  (x >= 1 ? 'Índice acima de 1: os ativos considerados cobrem as dívidas.' : 'Índice abaixo de 1: os ativos considerados não cobrem as dívidas.')
 
 /** Prazo médio genérico: (saldo médio ÷ fluxo do período) × dias. */
 function prazoMedio(
@@ -41,6 +49,29 @@ function prazoMedio(
   }
 }
 
+/** Margens sobre a receita líquida (bruta, operacional, líquida). */
+function margem(id: string, name: string, sym: string, numSym: string, numLabel: string, def: number, description: string): Formula {
+  return {
+    id,
+    category: 'analise-balancos',
+    name: `${name} (${sym})`,
+    description,
+    latex: `${sym} = \\dfrac{\\text{${numLabel}}}{\\text{Receita líquida}}`,
+    inputs: [inp('num', numSym, numLabel, 'currency', def, { hint: 'Use valor negativo em caso de prejuízo.' }), RL],
+    compute: ({ num, RL }) => {
+      const x = num / RL
+      return {
+        label: name, symbol: sym, value: x, kind: 'percent',
+        note: `De cada R$ 100 de receita líquida, sobram R$ ${fmtNumber(x * 100, 2)} como ${numLabel.toLowerCase()}.`,
+        steps: [
+          step('Substituindo os valores', `${sym} = \\dfrac{${tm(num)}}{${tm(RL)}}`),
+          step('Resultado', `${sym} = ${t(x, 6)} = ${tp(x, 2)}`),
+        ],
+      }
+    },
+  }
+}
+
 export const balanceSheetFormulas: Formula[] = [
   {
     id: 'bal-av',
@@ -59,6 +90,29 @@ export const balanceSheetFormulas: Formula[] = [
         steps: [
           step('Participação no total', `\\dfrac{${tm(conta)}}{${tm(ativo)}} = ${t(r, 6)}`),
           step('Resultado', `AV = ${t(r, 6)} \\times 100 = ${tp(r, 2)}`),
+        ],
+      }
+    },
+  },
+  {
+    id: 'bal-ah',
+    category: 'analise-balancos',
+    name: 'Análise horizontal (AH)',
+    description: 'Quanto uma conta cresceu ou caiu de um período para outro, tomando um ano como base.',
+    latex: 'AH(\\%) = \\left(\\dfrac{\\text{Valor do ano}}{\\text{Valor do ano-base}} - 1\\right) \\times 100',
+    inputs: [
+      inp('atual', 'V_t', 'Valor no ano analisado', 'currency', 500000),
+      inp('base', 'V_0', 'Valor no ano-base', 'currency', 420000, { min: 0, exclusiveMin: true }),
+    ],
+    compute: ({ atual, base }) => {
+      const idx = atual / base
+      const v = idx - 1
+      return {
+        label: 'Variação no período', symbol: 'AH', value: v, kind: 'percent',
+        note: `Número-índice: ${fmtNumber(idx * 100, 2)} (ano-base = 100).`,
+        steps: [
+          step('Número-índice', `\\dfrac{${tm(atual)}}{${tm(base)}} = ${t(idx, 6)}`),
+          step('Resultado', `AH = (${t(idx, 6)} - 1) \\times 100 = ${tp(v, 2)}`),
         ],
       }
     },
@@ -312,6 +366,112 @@ export const balanceSheetFormulas: Formula[] = [
         steps: [
           step('Substituindo os valores', `ILI = \\dfrac{${tm(disp)}}{${tm(PC)}}`),
           step('Resultado', `ILI = ${t(ili, 4)}`),
+        ],
+      }
+    },
+  },
+  {
+    id: 'bal-lc',
+    category: 'analise-balancos',
+    name: 'Liquidez corrente (LC)',
+    description: 'Quanto a empresa tem de ativos de curto prazo para cada R$ 1 de dívida de curto prazo.',
+    latex: 'LC = \\dfrac{AC}{PC}',
+    inputs: [AC, PC],
+    compute: ({ AC, PC }) => {
+      const x = AC / PC
+      return {
+        label: 'Liquidez corrente', symbol: 'LC', value: x, kind: 'number',
+        note: liquidezNota(x),
+        steps: [
+          step('Substituindo os valores', `LC = \\dfrac{${tm(AC)}}{${tm(PC)}}`),
+          step('Resultado', `LC = ${t(x, 4)}`),
+        ],
+      }
+    },
+  },
+  {
+    id: 'bal-ls',
+    category: 'analise-balancos',
+    name: 'Liquidez seca (LS)',
+    description: 'Como a liquidez corrente, mas sem contar os estoques, que ainda precisam ser vendidos para virar dinheiro.',
+    latex: 'LS = \\dfrac{AC - \\text{Estoques}}{PC}',
+    inputs: [AC, money('est', 'E', 'Estoques', 120000), PC],
+    compute: ({ AC, est, PC }) => {
+      ensure(est <= AC, 'Os estoques fazem parte do ativo circulante: não podem ser maiores que ele.')
+      const sem = AC - est
+      const x = sem / PC
+      return {
+        label: 'Liquidez seca', symbol: 'LS', value: x, kind: 'number',
+        note: liquidezNota(x),
+        steps: [
+          step('Ativo circulante sem estoques', `${tm(AC)} - ${tm(est)} = ${tm(sem)}`),
+          step('Resultado', `LS = \\dfrac{${tm(sem)}}{${tm(PC)}} = ${t(x, 4)}`),
+        ],
+      }
+    },
+  },
+  {
+    id: 'bal-lg',
+    category: 'analise-balancos',
+    name: 'Liquidez geral (LG)',
+    description: 'Capacidade de pagar todas as dívidas, de curto e longo prazo, com o ativo circulante e o realizável a longo prazo.',
+    latex: 'LG = \\dfrac{AC + RLP}{PC + PNC}',
+    inputs: [AC, money('RLP', 'RLP', 'Realizável a longo prazo', 50000), PC, money('PNC', 'PNC', 'Passivo não circulante', 250000)],
+    compute: ({ AC, RLP, PC, PNC }) => {
+      const ativos = AC + RLP
+      const dividas = PC + PNC
+      const x = ativos / dividas
+      return {
+        label: 'Liquidez geral', symbol: 'LG', value: x, kind: 'number',
+        note: liquidezNota(x),
+        steps: [
+          step('Ativos realizáveis', `AC + RLP = ${tm(AC)} + ${tm(RLP)} = ${tm(ativos)}`),
+          step('Passivo total (exigível)', `PC + PNC = ${tm(PC)} + ${tm(PNC)} = ${tm(dividas)}`),
+          step('Resultado', `LG = \\dfrac{${tm(ativos)}}{${tm(dividas)}} = ${t(x, 4)}`),
+        ],
+      }
+    },
+  },
+  margem('bal-mb', 'Margem bruta', 'MB', 'LB', 'Lucro bruto', 170000,
+    'Quanto sobra de cada R$ 1 de receita líquida depois de pagar o custo do que foi vendido.'),
+  margem('bal-mo', 'Margem operacional', 'MO', 'RO', 'Resultado operacional', 80000,
+    'Quanto sobra de cada R$ 1 de receita líquida depois dos custos e das despesas da operação.'),
+  margem('bal-ml', 'Margem líquida', 'ML', 'LL', 'Lucro líquido', 46200,
+    'Quanto sobra de cada R$ 1 de receita líquida como lucro final, depois de juros e tributos.'),
+  {
+    id: 'bal-roa',
+    category: 'analise-balancos',
+    name: 'Retorno sobre o ativo (ROA)',
+    description: 'Quanto de lucro a empresa gera com tudo o que tem investido em ativos.',
+    latex: 'ROA = \\dfrac{\\text{Lucro líquido}}{\\text{Ativo total}}',
+    inputs: [LL, money('AT', 'AT', 'Ativo total', 800000, positive)],
+    compute: ({ LL, AT }) => {
+      const x = LL / AT
+      return {
+        label: 'Retorno sobre o ativo', symbol: 'ROA', value: x, kind: 'percent',
+        note: `Cada R$ 100 de ativos geraram R$ ${fmtNumber(x * 100, 2)} de lucro no período.`,
+        steps: [
+          step('Substituindo os valores', `ROA = \\dfrac{${tm(LL)}}{${tm(AT)}}`),
+          step('Resultado', `ROA = ${t(x, 6)} = ${tp(x, 2)}`),
+        ],
+      }
+    },
+  },
+  {
+    id: 'bal-roe',
+    category: 'analise-balancos',
+    name: 'Retorno sobre o patrimônio líquido (ROE)',
+    description: 'Quanto de lucro a empresa gera sobre o capital investido pelos sócios.',
+    latex: 'ROE = \\dfrac{\\text{Lucro líquido}}{PL}',
+    inputs: [LL, money('PL', 'PL', 'Patrimônio líquido', 400000, positive)],
+    compute: ({ LL, PL }) => {
+      const x = LL / PL
+      return {
+        label: 'Retorno sobre o patrimônio líquido', symbol: 'ROE', value: x, kind: 'percent',
+        note: `Cada R$ 100 dos sócios renderam R$ ${fmtNumber(x * 100, 2)} de lucro no período. Compare com o que renderiam em outra aplicação.`,
+        steps: [
+          step('Substituindo os valores', `ROE = \\dfrac{${tm(LL)}}{${tm(PL)}}`),
+          step('Resultado', `ROE = ${t(x, 6)} = ${tp(x, 2)}`),
         ],
       }
     },

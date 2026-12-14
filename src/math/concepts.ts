@@ -295,6 +295,11 @@ export const concepts: Record<string, Concept> = {
     quandoUsar: 'Entender a estrutura da empresa (quanto está em estoque, em imobilizado, em caixa) e comparar empresas de tamanhos diferentes.',
     exemplo: 'Estoques de R$ 120.000 num ativo total de R$ 800.000 representam 15% do ativo.',
   },
+  'bal-ah': {
+    ideia: 'A análise horizontal compara a mesma conta ao longo do tempo. O ano-base vale 100, e cada ano seguinte mostra quanto a conta cresceu ou caiu em relação a ele.',
+    quandoUsar: 'Ver tendências: se receitas, custos ou dívidas estão crescendo, e se crescem mais rápido que outras contas.',
+    exemplo: 'Receita de R$ 420.000 num ano e R$ 500.000 no seguinte: crescimento de 19,05% (índice 119,05).',
+  },
   'bal-pmre': {
     ideia: 'Mede quantos dias, em média, a mercadoria fica parada no estoque até ser vendida. Quanto menor, mais rápido o estoque vira venda.',
     quandoUsar: 'Avaliar a gestão de estoques e calcular os ciclos operacional e financeiro.',
@@ -339,5 +344,45 @@ export const concepts: Record<string, Concept> = {
     ideia: 'O índice mais rigoroso de liquidez: considera só o dinheiro disponível na hora (caixa, bancos e aplicações de resgate imediato).',
     quandoUsar: 'Saber se a empresa conseguiria pagar as dívidas de curto prazo hoje, sem vender estoques nem receber de clientes.',
     exemplo: 'Disponibilidades de R$ 45.000 e passivo circulante de R$ 150.000: liquidez imediata de 0,30.',
+  },
+  'bal-lc': {
+    ideia: 'Compara tudo o que deve virar dinheiro em até 12 meses (ativo circulante) com tudo o que vence nesse prazo (passivo circulante).',
+    quandoUsar: 'É o índice de liquidez mais usado para avaliar a folga financeira de curto prazo.',
+    exemplo: 'Ativo circulante de R$ 300.000 e passivo circulante de R$ 150.000: liquidez corrente de 2,00.',
+  },
+  'bal-ls': {
+    ideia: 'Versão mais conservadora da liquidez corrente: tira os estoques, que podem demorar para ser vendidos ou perder valor.',
+    quandoUsar: 'Empresas com estoques grandes ou de giro lento, em que contar com o estoque seria otimista.',
+    exemplo: 'Ativo circulante de R$ 300.000, estoques de R$ 120.000 e passivo circulante de R$ 150.000: liquidez seca de 1,20.',
+  },
+  'bal-lg': {
+    ideia: 'Olha o longo prazo: compara tudo o que a empresa tem a receber, em qualquer prazo, com todas as suas dívidas.',
+    quandoUsar: 'Avaliar a solvência da empresa como um todo, não só o fôlego de curto prazo.',
+    exemplo: 'Ativo circulante de R$ 300.000, realizável a longo prazo de R$ 50.000 e dívidas de R$ 400.000: liquidez geral de 0,875.',
+  },
+  'bal-mb': {
+    ideia: 'Mostra quanto da receita sobra depois do custo das mercadorias ou serviços vendidos. Reflete preço de venda e eficiência na produção ou compra.',
+    quandoUsar: 'Comparar a rentabilidade dos produtos e avaliar mudanças de preço ou de custo.',
+    exemplo: 'Lucro bruto de R$ 170.000 sobre receita líquida de R$ 425.000: margem bruta de 40%.',
+  },
+  'bal-mo': {
+    ideia: 'Mostra quanto da receita sobra depois de todos os custos e despesas da operação, antes de juros e tributos sobre o lucro.',
+    quandoUsar: 'Avaliar a eficiência da operação em si, sem a influência de como a empresa é financiada.',
+    exemplo: 'Resultado operacional de R$ 80.000 sobre receita líquida de R$ 425.000: margem operacional de 18,82%.',
+  },
+  'bal-ml': {
+    ideia: 'Mostra quanto de cada real vendido vira lucro final para os sócios, depois de tudo: custos, despesas, juros e tributos.',
+    quandoUsar: 'Comparar a lucratividade final entre períodos ou empresas do mesmo setor.',
+    exemplo: 'Lucro líquido de R$ 46.200 sobre receita líquida de R$ 425.000: margem líquida de 10,87%.',
+  },
+  'bal-roa': {
+    ideia: 'Mede a eficiência dos ativos: quanto lucro a empresa gera com tudo o que tem investido, venha o dinheiro dos sócios ou de terceiros.',
+    quandoUsar: 'Comparar o desempenho de empresas com estruturas de ativos diferentes, ou ver se novos investimentos estão rendendo.',
+    exemplo: 'Lucro líquido de R$ 46.200 e ativo total de R$ 800.000: ROA de 5,78%.',
+  },
+  'bal-roe': {
+    ideia: 'Mede o retorno para os sócios: quanto lucro o capital próprio gerou no período.',
+    quandoUsar: 'Comparar com o custo de oportunidade dos sócios (por exemplo, uma aplicação financeira) e com outras empresas.',
+    exemplo: 'Lucro líquido de R$ 46.200 e patrimônio líquido de R$ 400.000: ROE de 11,55%.',
   },
 }

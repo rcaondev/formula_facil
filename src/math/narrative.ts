@@ -106,6 +106,12 @@ const fixed: Record<string, string> = {
     'Tiramos as despesas para vender e administrar a empresa. O que sobra mostra se a atividade principal se paga.',
   'Lucro antes do IR e CSLL':
     'Somamos as receitas financeiras e tiramos as despesas financeiras (juros). Este é o lucro sobre o qual incidem os tributos.',
+  'Número-índice':
+    'Dividimos o valor do ano analisado pelo valor do ano-base. Se der 1, nada mudou; acima de 1, cresceu; abaixo de 1, caiu.',
+  'Ativo circulante sem estoques':
+    'Tiramos os estoques do ativo circulante, porque eles ainda precisam ser vendidos (e recebidos) para virar dinheiro.',
+  'Ativos realizáveis':
+    'Somamos tudo o que deve virar dinheiro, no curto prazo (circulante) e no longo prazo (realizável a longo prazo).',
   'Provisão de IR e CSLL':
     'Os tributos sobre o lucro incidem sobre o LAIR. Se houver prejuízo, não há imposto a provisionar.',
 }

@@ -91,6 +91,7 @@
 
 ## 10. Análise de Balanços
 * **Análise Vertical (AV):** $AV(\%) = \frac{\text{Conta ou Grupo}}{\text{Total do Ativo}} \times 100$
+* **Análise Horizontal (AH):** $AH(\%) = \left(\frac{\text{Valor do ano}}{\text{Valor do ano-base}} - 1\right) \times 100$
 * **Prazo Médio de Renovação de Estoques (PMRE):** $PMRE = \left(\frac{\text{Estoque médio}}{\text{Custo das vendas}}\right) \times 365$
 * **Prazo Médio de Recebimento de Vendas (PMRV):** $PMRV = \left(\frac{\text{Duplicatas a receber médias}}{\text{Receita bruta}}\right) \times 365$
 * **Prazo Médio de Pagamento de Compras (PMPC):** $PMPC = \left(\frac{\text{Fornecedores médio}}{\text{Compras}}\right) \times 365$
@@ -100,3 +101,11 @@
 * **Demonstração do Resultado (DRE):** $RL = RB - \text{Deduções}$; $LB = RL - CMV$; $RO = LB - \text{Despesas operacionais}$; $LAIR = RO \pm \text{Resultado financeiro}$; $LL = LAIR - \text{IR e CSLL}$
 * **Endividamento Geral (EG):** $EG = \frac{\text{Passivo}}{\text{Passivo} + PL}$
 * **Índice de Liquidez Imediata (ILI):** $ILI = \frac{\text{Disponibilidades}}{PC}$
+* **Liquidez Corrente (LC):** $LC = \frac{AC}{PC}$
+* **Liquidez Seca (LS):** $LS = \frac{AC - \text{Estoques}}{PC}$
+* **Liquidez Geral (LG):** $LG = \frac{AC + RLP}{PC + PNC}$
+* **Margem Bruta (MB):** $MB = \frac{\text{Lucro bruto}}{\text{Receita líquida}}$
+* **Margem Operacional (MO):** $MO = \frac{\text{Resultado operacional}}{\text{Receita líquida}}$
+* **Margem Líquida (ML):** $ML = \frac{\text{Lucro líquido}}{\text{Receita líquida}}$
+* **Retorno sobre o Ativo (ROA):** $ROA = \frac{\text{Lucro líquido}}{\text{Ativo total}}$
+* **Retorno sobre o Patrimônio Líquido (ROE):** $ROE = \frac{\text{Lucro líquido}}{PL}$
