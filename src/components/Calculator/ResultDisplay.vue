@@ -37,6 +37,7 @@ defineProps<{ result: FormulaResult | null; error: string | null }>()
         >
           {{ fmtResult(result.value, result.kind) }}
           <span v-if="result.kind === 'periods'" class="text-lg font-normal text-white/75">períodos</span>
+          <span v-else-if="result.kind === 'days'" class="text-lg font-normal text-white/75">dias</span>
         </div>
       </Transition>
       <p v-if="result.note" class="relative mt-5 max-w-md text-[14.5px] leading-relaxed text-white/85">

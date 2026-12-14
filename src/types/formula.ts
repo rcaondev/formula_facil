@@ -1,5 +1,5 @@
 export type InputKind = 'currency' | 'percent' | 'number' | 'integer'
-export type ResultKind = 'currency' | 'percent' | 'number' | 'periods'
+export type ResultKind = 'currency' | 'percent' | 'number' | 'periods' | 'days'
 
 export type CategoryId =
   | 'juros-simples'
@@ -11,6 +11,7 @@ export type CategoryId =
   | 'amortizacao'
   | 'investimentos'
   | 'inflacao'
+  | 'analise-balancos'
 
 export interface Category {
   id: CategoryId

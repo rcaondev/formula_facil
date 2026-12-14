@@ -83,6 +83,31 @@ const fixed: Record<string, string> = {
     'Conferimos: usando a TIR encontrada como taxa, o VPL deve dar praticamente zero.',
   'Taxa por subperíodo':
     'A taxa nominal é dividida igualmente entre os subperíodos de capitalização (por exemplo, 12% ao ano capitalizados mensalmente = 1% ao mês).',
+  // ---------- Análise de balanços ----------
+  'Participação no total':
+    'Dividimos a conta pelo total do ativo. O resultado é a fração do ativo que essa conta ocupa.',
+  'Estoque sobre custo das vendas':
+    'Comparamos o estoque médio com tudo o que saiu do estoque no período (o custo das vendas). A fração mostra que parte do período o estoque leva para ser consumido.',
+  'Duplicatas sobre receita bruta':
+    'Comparamos o que os clientes ainda devem, em média, com tudo o que foi vendido. A fração mostra que parte do período as vendas levam para virar dinheiro.',
+  'Fornecedores sobre compras':
+    'Comparamos o que se deve aos fornecedores, em média, com tudo o que foi comprado. A fração mostra que parte do período a empresa leva para pagar.',
+  'Ciclo operacional':
+    'Somamos o tempo de estocagem e o tempo de recebimento: é o caminho completo da compra da mercadoria até o dinheiro da venda entrar.',
+  'Passivo total (exigível)':
+    'Somamos as dívidas de curto prazo (circulante) e as de longo prazo (não circulante) para ter o total que a empresa deve a terceiros.',
+  'Capital total':
+    'Somamos o capital de terceiros (passivo) e o capital dos sócios (PL). É todo o dinheiro que financia o ativo da empresa.',
+  'Receita líquida':
+    'Da receita bruta tiramos o que não pertence à empresa (impostos sobre as vendas) e o que foi devolvido ou abatido. Sobra a receita efetiva.',
+  'Lucro bruto':
+    'Da receita líquida descontamos o custo do que foi vendido. É o ganho da operação antes das despesas do dia a dia.',
+  'Resultado operacional':
+    'Tiramos as despesas para vender e administrar a empresa. O que sobra mostra se a atividade principal se paga.',
+  'Lucro antes do IR e CSLL':
+    'Somamos as receitas financeiras e tiramos as despesas financeiras (juros). Este é o lucro sobre o qual incidem os tributos.',
+  'Provisão de IR e CSLL':
+    'Os tributos sobre o lucro incidem sobre o LAIR. Se houver prejuízo, não há imposto a provisionar.',
 }
 
 const patterns: [RegExp, (m: RegExpMatchArray) => string][] = [
@@ -95,6 +120,9 @@ const patterns: [RegExp, (m: RegExpMatchArray) => string][] = [
 
 export function explainStep(label: string, ctx: Ctx): string {
   if (label === 'Resultado') {
+    if (ctx.result.startsWith('Prazo médio')) {
+      return 'Multiplicamos a fração pelo número de dias do período para expressar o prazo em dias.'
+    }
     return `Fazendo as contas, chegamos a ${ctx.result.charAt(0).toLowerCase() + ctx.result.slice(1)}. Este é o valor final.`
   }
   if (fixed[label]) return fixed[label]

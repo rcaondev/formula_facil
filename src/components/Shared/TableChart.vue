@@ -2,19 +2,13 @@
 import { computed, ref } from 'vue'
 import type { TableData } from '@/types/formula'
 import { fmtMoney, parseNumber } from '@/math/format'
+import { chartSeries } from './chartSeries'
 
 const props = defineProps<{ data: TableData }>()
 
 const COLORS = ['#2b3bff', '#19c3e6']
 
-/** Quais colunas da tabela viram séries do gráfico (empilhadas). */
-const seriesCols = computed<string[]>(() => {
-  const cols = props.data.columns
-  if (cols.includes('Amortização') && cols.includes('Juros')) return ['Amortização', 'Juros']
-  if (cols.includes('Valor presente')) return ['Valor presente']
-  if (cols.includes('Valor contábil')) return ['Valor contábil']
-  return []
-})
+const seriesCols = computed(() => chartSeries(props.data))
 
 const num = (s: string) => {
   const n = parseNumber(s.replace('−', '-'))

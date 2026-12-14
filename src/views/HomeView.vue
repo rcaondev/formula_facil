@@ -6,11 +6,12 @@ import { CalcError, fmtInput, parseNumber } from '@/math/format'
 import InputGroup from '@/components/Calculator/InputGroup.vue'
 import ResultDisplay from '@/components/Calculator/ResultDisplay.vue'
 import StepPlayer from '@/components/Calculator/StepPlayer.vue'
-import MathTex from '@/components/Shared/MathTex.vue'
 import CashflowEditor from '@/components/Shared/CashflowEditor.vue'
 import DataTable from '@/components/Shared/DataTable.vue'
 import TableChart from '@/components/Shared/TableChart.vue'
+import { chartSeries } from '@/components/Shared/chartSeries'
 import ConceptModal from '@/components/Shared/ConceptModal.vue'
+import FitMath from '@/components/Shared/FitMath.vue'
 
 const props = defineProps<{ formula: Formula }>()
 
@@ -109,8 +110,8 @@ const categoryName = computed(() => categoryById.get(props.formula.category)?.na
             style="background: var(--gradiente)"
             aria-hidden="true"
           />
-          <div class="cartao overflow-x-auto px-6 py-9 text-center sm:px-10 sm:py-12">
-            <MathTex :tex="formula.latex" display />
+          <div class="cartao px-6 py-9 text-center sm:px-10 sm:py-12">
+            <FitMath :tex="formula.latex" />
           </div>
         </div>
       </section>
@@ -150,11 +151,14 @@ const categoryName = computed(() => categoryById.get(props.formula.category)?.na
 
       <!-- Gráfico + tabela -->
       <section v-if="outcome.result?.table" class="cartao mt-6 overflow-hidden">
-        <div class="flex items-center justify-between px-6 pt-6 sm:px-7">
-          <div class="rotulo">Evolução</div>
-        </div>
-        <TableChart :data="outcome.result.table" class="px-4 pt-4 sm:px-6" />
-        <div class="rotulo border-t border-azul-borda/70 px-6 pt-6 pb-2 sm:px-7">Tabela detalhada</div>
+        <template v-if="chartSeries(outcome.result.table).length">
+          <div class="flex items-center justify-between px-6 pt-6 sm:px-7">
+            <div class="rotulo">Evolução</div>
+          </div>
+          <TableChart :data="outcome.result.table" class="px-4 pt-4 sm:px-6" />
+          <div class="border-t border-azul-borda/70" />
+        </template>
+        <div class="rotulo px-6 pt-6 pb-2 sm:px-7">Tabela detalhada</div>
         <DataTable :data="outcome.result.table" />
       </section>
     </div>

@@ -132,7 +132,7 @@ body {
   font-size: 1.1em;
 }
 .formula-hero .katex {
-  font-size: clamp(1.5rem, 3.4vw, 2.5rem);
+  font-size: calc(clamp(1.5rem, 3.4vw, 2.5rem) * var(--fit, 1));
   color: var(--color-tinta);
 }
 .palco .katex-display > .katex {

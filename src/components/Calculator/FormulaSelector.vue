@@ -18,6 +18,7 @@ const glyphs: Record<CategoryId, string> = {
   amortizacao: '▤',
   investimentos: '∫',
   inflacao: 'π',
+  'analise-balancos': '≡',
 }
 
 const normalize = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()

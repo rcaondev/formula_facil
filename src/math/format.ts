@@ -32,6 +32,8 @@ export function fmtResult(x: number, kind: ResultKind): string {
       return fmtPercent(x)
     case 'periods':
       return fmtNumber(x, 4)
+    case 'days':
+      return fmtNumber(x, 2)
     default:
       return fmtNumber(x, 6)
   }

@@ -288,4 +288,56 @@ export const concepts: Record<string, Concept> = {
     quandoUsar: 'Estimar o valor de mercado de veículos e eletrônicos, que perdem uma fração parecida do valor a cada ano.',
     exemplo: 'Um carro de R$ 50.000 que perde 20% ao ano vale R$ 25.600 após 3 anos.',
   },
+
+  // ---------------- Análise de Balanços ----------------
+  'bal-av': {
+    ideia: 'A análise vertical mostra o peso de cada conta dentro do todo. No balanço, a base é o total do ativo; na DRE, a receita líquida.',
+    quandoUsar: 'Entender a estrutura da empresa (quanto está em estoque, em imobilizado, em caixa) e comparar empresas de tamanhos diferentes.',
+    exemplo: 'Estoques de R$ 120.000 num ativo total de R$ 800.000 representam 15% do ativo.',
+  },
+  'bal-pmre': {
+    ideia: 'Mede quantos dias, em média, a mercadoria fica parada no estoque até ser vendida. Quanto menor, mais rápido o estoque vira venda.',
+    quandoUsar: 'Avaliar a gestão de estoques e calcular os ciclos operacional e financeiro.',
+    exemplo: 'Estoque médio de R$ 35.000 e custo das vendas de R$ 255.000 no ano: PMRE ≈ 50 dias.',
+  },
+  'bal-pmrv': {
+    ideia: 'Mede quantos dias, em média, a empresa espera para receber dos clientes depois de vender a prazo.',
+    quandoUsar: 'Avaliar a política de crédito e cobrança e calcular os ciclos operacional e financeiro.',
+    exemplo: 'Duplicatas médias de R$ 60.000 e receita bruta de R$ 500.000 no ano: PMRV ≈ 44 dias.',
+  },
+  'bal-pmpc': {
+    ideia: 'Mede quantos dias, em média, a empresa leva para pagar os fornecedores. Quanto maior, mais tempo ela usa o dinheiro do fornecedor.',
+    quandoUsar: 'Avaliar o prazo negociado com fornecedores e calcular o ciclo financeiro.',
+    exemplo: 'Fornecedores médios de R$ 40.000 e compras de R$ 260.000 no ano: PMPC ≈ 56 dias.',
+  },
+  'bal-co': {
+    ideia: 'É o tempo total da operação: da compra da mercadoria até o recebimento da venda. Soma o tempo em estoque e o tempo para receber.',
+    quandoUsar: 'Comparar a velocidade da operação entre períodos ou empresas do mesmo setor.',
+    exemplo: 'PMRE de 50 dias e PMRV de 44 dias resultam num ciclo operacional de 94 dias.',
+  },
+  'bal-cf': {
+    ideia: 'Também chamado de ciclo de caixa: é o tempo entre pagar o fornecedor e receber do cliente. Nesse intervalo a empresa precisa financiar a operação.',
+    quandoUsar: 'Dimensionar a necessidade de capital de giro. Reduzir o ciclo financeiro libera caixa.',
+    exemplo: 'Ciclo operacional de 94 dias e PMPC de 56 dias: a empresa financia 38 dias por conta própria.',
+  },
+  'bal-ce': {
+    ideia: 'Mostra quanto das dívidas totais vence no curto prazo. Dívidas concentradas no curto prazo exigem mais caixa logo.',
+    quandoUsar: 'Avaliar o perfil da dívida e o risco de liquidez, junto com os índices de liquidez.',
+    exemplo: 'Passivo circulante de R$ 150.000 e não circulante de R$ 250.000: 37,5% das dívidas vencem em até um ano.',
+  },
+  'bal-dre': {
+    ideia: 'A DRE mostra, em cascata, como a receita das vendas se transforma em lucro (ou prejuízo): cada degrau desconta um tipo de gasto.',
+    quandoUsar: 'Apurar o resultado do exercício, analisar margens e entender onde a receita está sendo consumida.',
+    exemplo: 'Receita bruta de R$ 500.000 chega a um lucro líquido de R$ 46.200 depois de deduções, custos, despesas, juros e tributos.',
+  },
+  'bal-eg': {
+    ideia: 'Mostra quanto do capital que financia a empresa vem de terceiros (dívidas) em comparação com o capital dos sócios (PL).',
+    quandoUsar: 'Avaliar o grau de dependência de dívidas e o risco financeiro da empresa.',
+    exemplo: 'Passivo de R$ 400.000 e PL de R$ 400.000: endividamento geral de 50%.',
+  },
+  'bal-ili': {
+    ideia: 'O índice mais rigoroso de liquidez: considera só o dinheiro disponível na hora (caixa, bancos e aplicações de resgate imediato).',
+    quandoUsar: 'Saber se a empresa conseguiria pagar as dívidas de curto prazo hoje, sem vender estoques nem receber de clientes.',
+    exemplo: 'Disponibilidades de R$ 45.000 e passivo circulante de R$ 150.000: liquidez imediata de 0,30.',
+  },
 }

@@ -86,3 +86,17 @@
 * **Depreciação Linear:** $D_{anual} = \frac{\text{Custo} - \text{Valor Residual}}{\text{Vida Útil}}$
 * **Depreciação Soma dos Dígitos (SOYD):** $D_k = (\text{Custo} - \text{Valor Residual}) \times \frac{\text{Anos Restantes}}{\sum \text{Dígitos}}$
 * **Depreciação Exponencial (Saldo Decrescente):** $V_n = \text{Custo} \times (1 - d)^n$
+
+---
+
+## 10. Análise de Balanços
+* **Análise Vertical (AV):** $AV(\%) = \frac{\text{Conta ou Grupo}}{\text{Total do Ativo}} \times 100$
+* **Prazo Médio de Renovação de Estoques (PMRE):** $PMRE = \left(\frac{\text{Estoque médio}}{\text{Custo das vendas}}\right) \times 365$
+* **Prazo Médio de Recebimento de Vendas (PMRV):** $PMRV = \left(\frac{\text{Duplicatas a receber médias}}{\text{Receita bruta}}\right) \times 365$
+* **Prazo Médio de Pagamento de Compras (PMPC):** $PMPC = \left(\frac{\text{Fornecedores médio}}{\text{Compras}}\right) \times 365$
+* **Ciclo Operacional (CO):** $CO = PMRE + PMRV$
+* **Ciclo Financeiro (CF):** $CF = PMRE + PMRV - PMPC$
+* **Composição das Exigibilidades (CE):** $CE = \frac{PC}{PC + PNC}$
+* **Demonstração do Resultado (DRE):** $RL = RB - \text{Deduções}$; $LB = RL - CMV$; $RO = LB - \text{Despesas operacionais}$; $LAIR = RO \pm \text{Resultado financeiro}$; $LL = LAIR - \text{IR e CSLL}$
+* **Endividamento Geral (EG):** $EG = \frac{\text{Passivo}}{\text{Passivo} + PL}$
+* **Índice de Liquidez Imediata (ILI):** $ILI = \frac{\text{Disponibilidades}}{PC}$
